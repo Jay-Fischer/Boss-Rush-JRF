@@ -999,8 +999,8 @@ Transform:
   - {fileID: 621573438}
   - {fileID: 718126944}
   - {fileID: 590857767}
-  - {fileID: 1748800524}
   - {fileID: 1688421143}
+  - {fileID: 1748800524}
   m_Father: {fileID: 544976852}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &291067967
@@ -4873,9 +4873,9 @@ GameObject:
   - component: {fileID: 1688421143}
   - component: {fileID: 1688421146}
   - component: {fileID: 1688421145}
-  - component: {fileID: 1688421144}
-  m_Layer: 7
-  m_Name: Sphere
+  - component: {fileID: 1688421147}
+  m_Layer: 10
+  m_Name: ProjectileSensor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4896,24 +4896,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 257131683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1688421144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1688421142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ea31f22bf4791449be64ed8eea37ef1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnEnter:
-    m_PersistentCalls:
-      m_Calls: []
-  OnExit:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!135 &1688421145
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -4924,7 +4906,7 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -4943,6 +4925,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1688421142}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1688421147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1688421142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fe800f006c494442b43d56fa140f5de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BlockProjectile:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1748800527}
+        m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
+        m_MethodName: ProjectileCheck
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1710097749
 GameObject:
   m_ObjectHideFlags: 0
@@ -5317,7 +5326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   swordDamager: {fileID: 1097926317}
-  timeBetweenAttacks: 6
+  timeBetweenAttacks: 4
   attackCD: 4
 --- !u!1 &1778506578
 GameObject:
@@ -6461,6 +6470,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 708359860}
     m_Modifications:
+    - target: {fileID: 278217275421810622, guid: 0ca589b17b2fa29408d099352b8407c0, type: 3}
+      propertyPath: projectile
+      value: 
+      objectReference: {fileID: 9046086528081922757, guid: 96bbdc9d683710941b65c8eb63a3e193, type: 3}
     - target: {fileID: 278217275421810622, guid: 0ca589b17b2fa29408d099352b8407c0, type: 3}
       propertyPath: OnStartDash.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 

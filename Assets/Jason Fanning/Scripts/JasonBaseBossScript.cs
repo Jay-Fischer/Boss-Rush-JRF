@@ -26,6 +26,9 @@ namespace JasonFanning.Boss{
         public float attackCD;
         int phase;
 
+        [Header("Blocking")]
+        [SerializeField] float blockTimer;
+
         [Header("Animation Hashes")]
         private static readonly int blockingHash      = Animator.StringToHash("Blocking");
         private static readonly int chargingHash      = Animator.StringToHash("Charging");
@@ -60,6 +63,13 @@ namespace JasonFanning.Boss{
                 else
                 {
                     AttemptAttack();
+                }
+                if(blockTimer > 0){
+                    blockTimer -= Time.deltaTime;
+                    anim.SetBool(blockingHash, true);
+                }
+                else if(blockTimer <=0 ){
+                    anim.SetBool(blockingHash, false);
                 }
             }
         }
@@ -96,6 +106,10 @@ namespace JasonFanning.Boss{
             if(attackCD <= 0){
                 SetOpeningStrike();
             }
+        }
+
+        public void ProjectileCheck(){
+            blockTimer = 2f;
         }
 
         public void SetOpeningStrike(){
