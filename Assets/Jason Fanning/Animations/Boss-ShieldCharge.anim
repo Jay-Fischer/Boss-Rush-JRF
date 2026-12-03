@@ -257,7 +257,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -277,9 +277,9 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Enabled
-    path: Shield
+    path: Body
     classID: 114
-    script: {fileID: 11500000, guid: 36d91920f1168024cad6f2f46528b94c, type: 3}
+    script: {fileID: 11500000, guid: bb936639cdd91de4b9956f37ee2ea8e0, type: 3}
     flags: 16
   m_PPtrCurves: []
   m_SampleRate: 60
@@ -317,9 +317,9 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 423614430
+      path: 2073732236
       attribute: 3305885265
-      script: {fileID: 11500000, guid: 36d91920f1168024cad6f2f46528b94c, type: 3}
+      script: {fileID: 11500000, guid: bb936639cdd91de4b9956f37ee2ea8e0, type: 3}
       typeID: 114
       customType: 24
       isPPtrCurve: 0
@@ -1121,7 +1121,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1141,9 +1141,9 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Enabled
-    path: Shield
+    path: Body
     classID: 114
-    script: {fileID: 11500000, guid: 36d91920f1168024cad6f2f46528b94c, type: 3}
+    script: {fileID: 11500000, guid: bb936639cdd91de4b9956f37ee2ea8e0, type: 3}
     flags: 16
   m_EulerEditorCurves:
   - serializedVersion: 2
@@ -1292,4 +1292,11 @@ AnimationClip:
     flags: 0
   m_HasGenericRootTransform: 1
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0
+    functionName: ToggleShieldDamager
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 1
+    messageOptions: 0

@@ -1,18 +1,25 @@
 using System.Collections;
 using Unity.Collections;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace JasonFanning.Boss{
     public class JasonBaseBossScript : MonoBehaviour
     {
         [SerializeField] Damager swordDamager;
-        Animator anim;
-        Damageable health;
+        [SerializeField] Animator anim;
+        [SerializeField] NavMeshAgent agent;
         int maxHP;
 
+        [Header("Movement")]
+        [SerializeField] GameObject parent;
+        bool canRotate;
+        public float speed;
+        public float lookSpeed;
+
         [Header("Targeting")]
+        [SerializeField] Transform playerTarget;
         private bool inSwingRange;
         private bool inOverheadRange;
         private float proximityTime;
@@ -28,6 +35,8 @@ namespace JasonFanning.Boss{
 
         [Header("Blocking")]
         [SerializeField] float blockTimer;
+        [SerializeField] GameObject ShieldColider;
+        [SerializeField] CapsuleCollider BossDamageable;
 
         [Header("Animation Hashes")]
         private static readonly int blockingHash      = Animator.StringToHash("Blocking");
@@ -43,7 +52,8 @@ namespace JasonFanning.Boss{
         private static readonly int deadHash          = Animator.StringToHash("Dead");
 
         private void Awake(){
-            anim = GetComponent<Animator>();
+            canRotate = true;
+            ShieldColider.SetActive(false);
             attackCD = timeBetweenAttacks;
             phase = 1;
         }
@@ -51,10 +61,22 @@ namespace JasonFanning.Boss{
         private void Update()
         {
             if(!dead){
+
+                if (canRotate) {
+                    Vector3 direction = playerTarget.position - parent.transform.position;
+                    Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+                    parent.transform.rotation = Quaternion.Slerp(parent.transform.rotation, targetRotation, lookSpeed * Time.deltaTime);
+
+                    //parent.transform.LookAt(new Vector3(playerTarget.position.x, 0, playerTarget.position.z)); 
+                }
                 if (withinProximity && phase == 2)
                 {
                     proximityTime += Time.deltaTime;
                     anim.SetFloat(proximityHash, proximityTime);
+                    if(proximityTime > 5.1f){
+                        proximityTime = 0;
+                    }
                 }
                 if (attackCD > 0)
                 {
@@ -74,11 +96,29 @@ namespace JasonFanning.Boss{
             }
         }
 
+        public void BossMovement(){
 
+        }
+
+        
 
         //Setters for Sensors and Animation Events
         public void UpdateDamage(int damage){
             swordDamager.SetDamageAmount(damage);
+        }
+
+        public void SetCanRotate(int toggle){
+            if (toggle == 1) { canRotate = true; }
+            if (toggle == 2) { canRotate = false; }
+        }
+
+        public void ToggleShieldDamager(int toggle){
+            if (toggle == 1) { ShieldColider.SetActive(true); }
+            if (toggle == 2) { ShieldColider.SetActive(false);}
+        }
+        public void ToggleDamagable(int toggle){
+            if (toggle == 1) { BossDamageable.enabled = true; }
+            if (toggle == 2) { BossDamageable.enabled = false; }
         }
 
         public void SetWithinProximity(bool prox){
@@ -106,6 +146,9 @@ namespace JasonFanning.Boss{
             if(attackCD <= 0){
                 SetOpeningStrike();
             }
+        }
+        public void ResetAttackCD(){
+            attackCD = timeBetweenAttacks;
         }
 
         public void ProjectileCheck(){
@@ -142,9 +185,9 @@ namespace JasonFanning.Boss{
             if (healthCurrent <= maxHP / 2 && phase != 2){ 
                 phase = 2;
             }
-            else if (healthCurrent <= maxHP/3 && phase != 3){
+            else if (healthCurrent <= maxHP/4 && phase != 3){
                 phase = 3;
-                timeBetweenAttacks = 2;
+                timeBetweenAttacks = 1;
                 anim.SetBool(aggressiveHash, true);
             }
         }

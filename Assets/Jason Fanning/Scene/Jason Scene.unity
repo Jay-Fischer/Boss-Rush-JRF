@@ -435,6 +435,88 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 54993545}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &56073742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 56073743}
+  - component: {fileID: 56073744}
+  - component: {fileID: 56073745}
+  m_Layer: 7
+  m_Name: ModelRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &56073743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56073742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1416872273}
+  - {fileID: 930317009}
+  - {fileID: 1686979942}
+  m_Father: {fileID: 1748800524}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!95 &56073744
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56073742}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 12613c1c262fb054ba3d41715f254085, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &56073745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56073742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7e4976f79b775a4e8734b137f3e50fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  swordDamager: {fileID: 1097926317}
+  anim: {fileID: 56073744}
+  agent: {fileID: 257131684}
+  parent: {fileID: 257131682}
+  speed: 4
+  lookSpeed: 10
+  playerTarget: {fileID: 1588902183}
+  timeBetweenAttacks: 3
+  attackCD: 3
+  blockTimer: 0
+  ShieldColider: {fileID: 1276130000}
+  BossDamageable: {fileID: 1416872276}
 --- !u!1 &81566123
 GameObject:
   m_ObjectHideFlags: 0
@@ -976,6 +1058,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 257131683}
+  - component: {fileID: 257131684}
   m_Layer: 7
   m_Name: EnemyParent
   m_TagString: Untagged
@@ -1003,6 +1086,28 @@ Transform:
   - {fileID: 1748800524}
   m_Father: {fileID: 544976852}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!195 &257131684
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257131682}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 4
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 240
+  m_StoppingDistance: 1
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1 &291067967
 GameObject:
   m_ObjectHideFlags: 0
@@ -1640,14 +1745,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 544976851}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0.0000029504295}
   m_LocalPosition: {x: 0, y: 0, z: 11.31}
   m_LocalScale: {x: 2.03, y: 2.03, z: 2.03}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 257131683}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!1 &562093806
 GameObject:
   m_ObjectHideFlags: 0
@@ -1763,7 +1868,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.043999992, y: -0.053999986, z: 0}
-  m_LocalScale: {x: 5.2630854, y: 5.2630854, z: 5.2630854}
+  m_LocalScale: {x: 6, y: 6, z: 6}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 257131683}
@@ -1783,7 +1888,7 @@ MonoBehaviour:
   OnEnter:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: SetWithinProximity
         m_Mode: 6
@@ -1798,7 +1903,7 @@ MonoBehaviour:
   OnExit:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: SetWithinProximity
         m_Mode: 6
@@ -1982,8 +2087,8 @@ Transform:
   m_GameObject: {fileID: 621573437}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.87299937, z: -1.4859997}
-  m_LocalScale: {x: 3.5599997, y: 3.5599997, z: 3.5599997}
+  m_LocalPosition: {x: 0, y: 0.87299937, z: 1.62}
+  m_LocalScale: {x: 4.0320554, y: 4.0320554, z: 4.0320554}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 257131683}
@@ -2003,7 +2108,7 @@ MonoBehaviour:
   OnEnter:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: SetInSwingRange
         m_Mode: 6
@@ -2018,7 +2123,7 @@ MonoBehaviour:
   OnExit:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: SetInSwingRange
         m_Mode: 6
@@ -2244,8 +2349,8 @@ Transform:
   m_GameObject: {fileID: 718126943}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.53, z: -2.55}
-  m_LocalScale: {x: 0.53772, y: 1, z: 4.1393}
+  m_LocalPosition: {x: 0, y: 0.53, z: 2.55}
+  m_LocalScale: {x: 0.7718454, y: 1, z: 4.1393}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 257131683}
@@ -2265,7 +2370,7 @@ MonoBehaviour:
   OnEnter:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: SetInOverheadRange
         m_Mode: 6
@@ -2280,7 +2385,7 @@ MonoBehaviour:
   OnExit:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: SetInOverheadRange
         m_Mode: 6
@@ -2630,8 +2735,8 @@ Transform:
   m_GameObject: {fileID: 823968227}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.768164, y: -3.1520138, z: 10.385981}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalPosition: {x: 16.768164, y: -3.152, z: 29.7839}
+  m_LocalScale: {x: 3, y: 3, z: 6.8796}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 814576404}
@@ -2819,7 +2924,6 @@ GameObject:
   m_Component:
   - component: {fileID: 930317009}
   - component: {fileID: 930317010}
-  - component: {fileID: 930317011}
   m_Layer: 7
   m_Name: Shield
   m_TagString: Untagged
@@ -2836,7 +2940,7 @@ Transform:
   m_GameObject: {fileID: 930317008}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.35665643, z: -0, w: 0.93423563}
-  m_LocalPosition: {x: 16.96666, y: 24.333323, z: -12.800001}
+  m_LocalPosition: {x: 16.966658, y: 24.33332, z: -12.800002}
   m_LocalScale: {x: 45, y: 45, z: 30}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2851,7 +2955,8 @@ Transform:
   - {fileID: 440899562}
   - {fileID: 186662130}
   - {fileID: 1593101893}
-  m_Father: {fileID: 1748800524}
+  - {fileID: 1276130001}
+  m_Father: {fileID: 56073743}
   m_LocalEulerAnglesHint: {x: 0, y: -41.79, z: 0}
 --- !u!65 &930317010
 BoxCollider:
@@ -2870,32 +2975,10 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.7, y: 1.36, z: 0.28}
   m_Center: {x: 0, y: 0.17, z: -0.08}
---- !u!114 &930317011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 930317008}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 36d91920f1168024cad6f2f46528b94c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damageAmount: 1
-  knockbackForce: 0
-  hitEffectPrefab: {fileID: 0}
-  hitSounds: {fileID: 0}
-  OnContact:
-    m_PersistentCalls:
-      m_Calls: []
-  OnSuccessfulHit:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -3387,7 +3470,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.41, y: 1.51, z: 0.44}
   m_Center: {x: 0, y: 0.49, z: 0}
@@ -3683,6 +3766,82 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1136155498}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1276130000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1276130001}
+  - component: {fileID: 1276130003}
+  - component: {fileID: 1276130002}
+  m_Layer: 7
+  m_Name: Collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1276130001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276130000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 930317009}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1276130002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276130000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36d91920f1168024cad6f2f46528b94c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damageAmount: 1
+  knockbackForce: 0
+  hitEffectPrefab: {fileID: 0}
+  hitSounds: {fileID: 0}
+  OnContact:
+    m_PersistentCalls:
+      m_Calls: []
+  OnSuccessfulHit:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!65 &1276130003
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276130000}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7, y: 1.36, z: 0.28}
+  m_Center: {x: 0, y: 0.17, z: -0.08}
 --- !u!1 &1312428812
 GameObject:
   m_ObjectHideFlags: 0
@@ -3959,7 +4118,7 @@ Transform:
   - {fileID: 1121248572}
   - {fileID: 2048439890}
   - {fileID: 1056543509}
-  m_Father: {fileID: 1748800524}
+  m_Father: {fileID: 56073743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1416872274
 MonoBehaviour:
@@ -4007,7 +4166,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: SetHP
         m_Mode: 0
@@ -4037,7 +4196,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: setDead
         m_Mode: 1
@@ -4064,7 +4223,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: UpdatePhase
         m_Mode: 0
@@ -4855,12 +5014,12 @@ Transform:
   m_GameObject: {fileID: 1686979941}
   serializedVersion: 2
   m_LocalRotation: {x: 0.39997146, y: 0.63156426, z: 0.108095564, w: 0.6553356}
-  m_LocalPosition: {x: -22.9, y: 50.6, z: -8.7}
+  m_LocalPosition: {x: -22.9, y: 50.599995, z: -8.700001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1097926315}
-  m_Father: {fileID: 1748800524}
+  m_Father: {fileID: 56073743}
   m_LocalEulerAnglesHint: {x: 22.811, y: 97.336, z: 44.57}
 --- !u!1 &1688421142
 GameObject:
@@ -4940,7 +5099,7 @@ MonoBehaviour:
   BlockProjectile:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1748800527}
+      - m_Target: {fileID: 56073745}
         m_TargetAssemblyTypeName: JasonFanning.Boss.JasonBaseBossScript, Assembly-CSharp
         m_MethodName: ProjectileCheck
         m_Mode: 1
@@ -5264,8 +5423,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1748800524}
-  - component: {fileID: 1748800526}
-  - component: {fileID: 1748800527}
   m_Layer: 7
   m_Name: EnemyPivot
   m_TagString: Untagged
@@ -5281,53 +5438,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1748800523}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.043999996, y: 0, z: 0}
-  m_LocalScale: {x: 0.029999996, y: 0.029999996, z: 0.029999996}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.029999994, y: 0.029999994, z: 0.029999994}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 1416872273}
-  - {fileID: 930317009}
-  - {fileID: 1686979942}
+  - {fileID: 56073743}
   m_Father: {fileID: 257131683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &1748800526
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748800523}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 12613c1c262fb054ba3d41715f254085, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1748800527
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748800523}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7e4976f79b775a4e8734b137f3e50fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  swordDamager: {fileID: 1097926317}
-  timeBetweenAttacks: 4
-  attackCD: 4
 --- !u!1 &1778506578
 GameObject:
   m_ObjectHideFlags: 0
@@ -6222,7 +6340,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- Boss Name Here -'
+  m_text: '- Margrave Shlegelstien III -'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5cb88f90fa79e68479848df017bd094e, type: 2}
   m_sharedMaterial: {fileID: 5524900797622230387, guid: 5cb88f90fa79e68479848df017bd094e, type: 2}
@@ -6489,6 +6607,10 @@ PrefabInstance:
     - target: {fileID: 676161115664978796, guid: 0ca589b17b2fa29408d099352b8407c0, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010561187225651190, guid: 0ca589b17b2fa29408d099352b8407c0, type: 3}
+      propertyPath: maxHealth
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3010561187225651190, guid: 0ca589b17b2fa29408d099352b8407c0, type: 3}
       propertyPath: OnHit.m_PersistentCalls.m_Calls.Array.data[1].m_Target
